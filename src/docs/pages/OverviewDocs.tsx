@@ -16,7 +16,7 @@ export default function OverviewDocs() {
         { value: '100 ms', label: 'Лимит активации' },
       ]} />
       <DocsSection id="concept" title="Что такое расширение" description="Автономный пакет, который подключает команды и встроенные возможности BlinkCode.">
-        <p>Расширение BlinkCode состоит из manifest, entry file, README и иконки. Для установки не нужны аккаунт, внешний сервер или сайт магазина: каталог хранится локально и может распространяться через Git или общую папку команды.</p>
+        <p>Расширение BlinkCode состоит из manifest, entry file, README и иконки. Официальный каталог хранится на GitHub: IDE получает индекс и скачивает проверенные файлы через HTTPS, а установленный пакет сохраняется локально для офлайн-работы.</p>
         <DocsFileTree folder="acme-extension" files={[
           { kind: 'json', name: 'bcode.json', note: 'identity, permissions, contributions' },
           { kind: 'code', name: 'extension.js', note: 'изолированный runtime entry' },
@@ -31,7 +31,7 @@ export default function OverviewDocs() {
         <div className="docs-card-grid">
           <article><strong>Commands</strong><p>Сообщение пользователю или открытие настроек.</p></article>
           <article><strong>Built-in features</strong><p>Markdown Preview, Spell Checker и Theme Import.</p></article>
-          <article><strong>Offline marketplace</strong><p>Локальные, встроенные и приватные каталоги.</p></article>
+          <article><strong>GitHub marketplace</strong><p>Удаленный официальный каталог плюс встроенные, локальные и приватные пакеты.</p></article>
           <article><strong>Safe activation</strong><p>VM sandbox, permissions, timeout и изоляция ошибок.</p></article>
         </div>
         <DocsCodeBlock language="javascript" code={`blinkcode.registerCommand('acme.sample.about', {
@@ -43,7 +43,7 @@ blinkcode.registerFeature('markdown-preview');`} />
       </DocsSection>
       <DocsSection id="lifecycle" title="Жизненный цикл">
         <DocsSteps steps={[
-          { title: 'Catalog discovery', description: 'BlinkCode объединяет встроенный и пользовательские marketplace roots.' },
+          { title: 'Catalog discovery', description: 'BlinkCode объединяет официальный GitHub-каталог, встроенные и пользовательские marketplace roots.' },
           { title: 'Manifest validation', description: 'Проверяются identity, semver, paths, permissions и resources.' },
           { title: 'Presentation loading', description: 'README и icon читаются безопасно, размеры вычисляются автоматически.' },
           { title: 'Sandbox activation', description: 'Entry file получает только глобальный объект blinkcode.' },

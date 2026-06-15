@@ -15,8 +15,8 @@ bcode --help`} />
         <DocsTable columns={['Команда', 'Назначение']} rows={[
           [<code>bcode create publisher.extension [directory]</code>, 'Создать starter package'],
           [<code>bcode validate [directory]</code>, 'Проверить manifest, files и activation'],
-          [<code>bcode publish [directory]</code>, 'Опубликовать в user marketplace'],
-          [<code>--marketplace path</code>, 'Использовать private catalog'],
+          [<code>bcode install [directory]</code>, 'Установить в локальный marketplace'],
+          [<code>bcode publish [directory] --catalog path</code>, 'Подготовить публикацию в официальный GitHub-каталог'],
         ]} />
       </DocsSection>
       <DocsSection id="create" title="create">
@@ -30,14 +30,17 @@ Features: none
 Commands: acme.sample.hello`} />
         <p>Validate проверяет JSON, schema, semver, resources, permissions, наличие файлов и реальную sandbox activation. Non-zero exit code подходит для CI.</p>
       </DocsSection>
-      <DocsSection id="publish" title="publish и private marketplace">
-        <DocsCodeBlock language="powershell" code={`bcode publish .
-bcode publish . --marketplace D:\\team\\blinkcode-marketplace
+      <DocsSection id="publish" title="Локальная установка и публичная публикация">
+        <DocsCodeBlock language="powershell" code={`bcode install .
+bcode install . --marketplace D:\\team\\blinkcode-marketplace
 
 $env:BCODE_MARKETPLACE = 'D:\\team\\blinkcode-marketplace'
-bcode publish .`} />
-        <DocsCallout type="warning" title="Не запускайте параллельный publish">
-          Schema v1 не использует distributed lock для marketplace.json. В один network catalog должен писать один release process.
+bcode install .
+
+git clone https://github.com/YOUR_NAME/blinkcode-extensions.git
+bcode publish . --catalog ..\\blinkcode-extensions`} />
+        <DocsCallout title="Публичный каталог работает без отдельного сервера">
+          После проверки pull request пакет скачивается прямо из GitHub через HTTPS. Установленная копия остается доступной офлайн.
         </DocsCallout>
       </DocsSection>
       <DocsSection id="repo-aliases" title="Aliases в репозитории BlinkCode">

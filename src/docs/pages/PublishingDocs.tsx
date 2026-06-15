@@ -9,7 +9,7 @@ export default function PublishingDocs() {
     <>
       <DocsSection id="models" title="Варианты публикации">
         <div className="docs-card-grid">
-          <article><strong>User marketplace</strong><p>Каталог текущего пользователя без внешнего сервера.</p></article>
+          <article><strong>Public GitHub marketplace</strong><p>Проверенные расширения скачиваются из официального репозитория без отдельного сервера.</p></article>
           <article><strong>Built-in catalog</strong><p>Расширения, поставляемые вместе с BlinkCode.</p></article>
           <article><strong>Private catalog</strong><p>Git repository, shared folder или release artifact команды.</p></article>
         </div>
@@ -20,7 +20,8 @@ export default function PublishingDocs() {
           { title: 'Обновите даты', description: 'lastUpdatedAt и lastReleasedAt в ISO UTC.' },
           { title: 'Обновите README', description: 'Опишите только реально работающие изменения.' },
           { title: 'Запустите validate', description: <code>bcode validate .</code> },
-          { title: 'Опубликуйте package', description: <code>bcode publish .</code> },
+          { title: 'Подготовьте каталог', description: <code>bcode publish . --catalog ../blinkcode-extensions</code> },
+          { title: 'Откройте pull request', description: 'После CI и review расширение станет доступно всем пользователям.' },
           { title: 'Проверьте lifecycle', description: 'Install, Disable, Enable и Uninstall.' },
         ]} />
       </DocsSection>
@@ -34,7 +35,7 @@ export default function PublishingDocs() {
     "defaultInstalled": false
   }]
 }`} />
-        <p>Обычный publish создает <code>featured: false</code> и <code>defaultInstalled: false</code>. Эти flags вручную используются встроенным catalog.</p>
+        <p>CLI создает запись с <code>featured: false</code> и <code>defaultInstalled: false</code>. После merge IDE получает ее из GitHub Raw.</p>
       </DocsSection>
       <DocsSection id="operations" title="Установка и состояние">
         <DocsTable columns={['Операция', 'Изменение']} rows={[

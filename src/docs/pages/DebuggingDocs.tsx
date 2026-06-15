@@ -9,7 +9,7 @@ export default function DebuggingDocs() {
     <>
       <DocsSection id="cycle" title="Цикл проверки">
         <DocsCodeBlock language="bash" code={`bcode validate .
-bcode publish .`} />
+bcode install .`} />
         <DocsSteps steps={[
           { title: 'Проверьте представление', description: 'Откройте metadata и README в detail preview.' },
           { title: 'Установите пакет', description: 'Установите и включите расширение.' },

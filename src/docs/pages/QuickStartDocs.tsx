@@ -22,7 +22,8 @@ bcode --help`} />
           { title: 'Перейдите в директорию', description: <code>cd acme-hello-world</code> },
           { title: 'Измените manifest и runtime', description: 'Сохраните одинаковый command id в declaration и registration.' },
           { title: 'Проверьте package', description: <code>bcode validate</code> },
-          { title: 'Опубликуйте локально', description: <code>bcode publish</code> },
+          { title: 'Установите локально', description: <code>bcode install</code> },
+          { title: 'Опубликуйте для всех', description: <code>bcode publish . --catalog ../blinkcode-extensions</code> },
         ]} />
         <DocsCodeBlock title="extension.js" language="javascript" code={`blinkcode.registerCommand('acme.hello-world.hello', {
   type: 'showMessage',
