@@ -1,6 +1,7 @@
 import { ArrowRight, Check, Download, Github, Monitor, PackageOpen } from 'lucide-react';
 import Footer from '../components/Footer';
 import Navbar from '../components/Navbar';
+import ReleaseHighlights from '../components/ReleaseHighlights';
 import { siteConfig } from '../siteConfig';
 
 const benefits = ['Windows x64', 'Free and open source', 'Complete desktop workspace'];
@@ -34,7 +35,7 @@ export default function DownloadPage() {
               <h2 className="relative mt-4 text-5xl font-semibold tracking-[-0.06em]">Windows installer</h2>
               <p className="relative mt-5 max-w-lg leading-7 text-white/65">Standard installation with shortcuts and Start menu integration.</p>
               <div className="relative mt-10 rounded-xl bg-black/15 px-4 py-3 font-mono text-xs text-white/70">{siteConfig.setupName}</div>
-              <a href={siteConfig.releasesUrl} target="_blank" rel="noreferrer" className="button-light relative mt-5 w-full">
+              <a href={siteConfig.setupUrl} className="button-light relative mt-5 w-full">
                 <Download className="h-4 w-4" /> Download installer
               </a>
             </article>
@@ -45,12 +46,14 @@ export default function DownloadPage() {
               <h2 className="mt-4 text-5xl font-semibold tracking-[-0.06em]">Portable build</h2>
               <p className="mt-5 max-w-lg leading-7 text-white/45">Run BlinkCode directly or keep a copy on removable storage.</p>
               <div className="mt-10 rounded-xl border border-white/[0.06] bg-white/[0.035] px-4 py-3 font-mono text-xs text-white/45">{siteConfig.portableName}</div>
-              <a href={siteConfig.releasesUrl} target="_blank" rel="noreferrer" className="button-accent mt-5 w-full">
+              <a href={siteConfig.portableUrl} className="button-accent mt-5 w-full">
                 <Download className="h-4 w-4" /> Download portable
               </a>
             </article>
           </div>
         </section>
+
+        <ReleaseHighlights />
 
         <section className="border-t border-white/[0.07] bg-[#0d1119] py-20">
           <div className="site-shell flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
