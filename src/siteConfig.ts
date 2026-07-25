@@ -1,4 +1,4 @@
-const version = '1.4.5';
+const version = '1.4.6';
 const releaseBaseUrl = `https://github.com/BlinkCodeOrg/BlinkCode/releases/download/v${version}`;
 const setupName = `BlinkCode-Setup-${version}-x64.exe`;
 const portableName = `BlinkCode-Portable-${version}-x64.exe`;
